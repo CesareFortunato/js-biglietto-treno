@@ -11,8 +11,10 @@ const oldDiscount = 40/100;
 //SYSTEM
 if (isNaN(ageUser) || isNaN(kmNum)) {
   console.error("Hai inserito valori non validi per età o km.");
-} else {
+} 
+else{
   const basePrice = kmNum * kmStandardPrice;
+
 
 if(ageUser <= 18){
     finalPrice = basePrice * (1 - minorDiscount); 
@@ -26,10 +28,11 @@ else{
 
 }
 
+
 const fixedFinalPrice = finalPrice.toFixed(2);
 
 //OUTPUT
 
 console.log(`ho ${ageUser} anni, e voglio fare ${kmNum} chilometri`);
 
-console.log(`Il prezzo del tuo biglietto è ${fixedFinalPrice}`);
+console.log(`Il prezzo del tuo biglietto è ${fixedFinalPrice}€`);
