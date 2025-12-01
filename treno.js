@@ -1,30 +1,35 @@
 // VARIABLES
-const ageUser = parseInt(prompt("Inserisci la tua età"));
-let agePassenger = ageUser;
-const kmNum = parseInt(prompt("Inserisci il numero di km che vuoi fare"));
-let kmPassenger = kmNum;
+const ageUser = parseInt(prompt("Inserisci la tua età"), 10);
+const kmNum = parseInt(prompt("Inserisci il numero di km che vuoi fare"), 10);
 const kmStandardPrice = 0.21;
 
-let finalPrice = kmNum * kmStandardPrice;
+const minorDiscount = 20/100;
+const oldDiscount = 40/100;
 
-const minorDiscount = 20*100;
-const oldDiscount = 40*100;
-
+ let finalPrice;
 
 //SYSTEM
-if(agePassenger <= 18){
-    applyMinorDiscount
+if (isNaN(ageUser) || isNaN(kmNum)) {
+  console.error("Hai inserito valori non validi per età o km.");
+} else {
+  const basePrice = kmNum * kmStandardPrice;
+
+if(ageUser <= 18){
+    finalPrice = basePrice * (1 - minorDiscount); 
 }
-else if(agePassenger >= 65){
-    applyOldDiscount
+else if(ageUser >= 65){
+    finalPrice = basePrice * (1 - oldDiscount);
 }
 else{
-    applyMinorDiscount && applyOldDiscount === 1
+    finalPrice = basePrice;
 }
 
+}
+
+const fixedFinalPrice = finalPrice.toFixed(2);
 
 //OUTPUT
 
-console.log(`ho ${agePassenger} anni, e voglio fare ${kmPassenger} chilometri`);
+console.log(`ho ${ageUser} anni, e voglio fare ${kmNum} chilometri`);
 
-console.log(`Il prezzo del tuo biglietto è ${finalPrice}`);
+console.log(`Il prezzo del tuo biglietto è ${fixedFinalPrice}`);
